@@ -1,0 +1,72 @@
+/* Design tokens + global styles, ported verbatim from the design handoff. */
+
+@keyframes eaWave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+@keyframes eaPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@keyframes eaPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes eaSheet {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+:root,
+[data-theme='light'] {
+  --accent: #1FA47A;
+  --head: #1E6E5C;
+  --wall: #E7E0D6;
+  --bg: #FFFFFF;
+  --card: #FFFFFF;
+  --in: #FFFFFF;
+  --ink: oklch(0.27 0.02 165);
+  --muted: oklch(0.52 0.015 165);
+  --line: oklch(0.9 0.008 165);
+  --search: oklch(0.955 0.006 165);
+  --sys: #FBF1D0;
+  --sysink: oklch(0.42 0.03 90);
+  --out: color-mix(in oklab, var(--accent) 20%, #fff);
+  --tickmuted: oklch(0.62 0.01 165);
+}
+
+[data-theme='dark'] {
+  --head: #0E1E1A;
+  --wall: #0A1512;
+  --bg: #0B1310;
+  --card: #131E1A;
+  --in: #1C2925;
+  --ink: oklch(0.94 0.008 165);
+  --muted: oklch(0.66 0.015 165);
+  --line: oklch(0.28 0.012 165);
+  --search: oklch(0.24 0.012 165);
+  --sys: #182C22;
+  --sysink: oklch(0.72 0.03 150);
+  --out: color-mix(in oklab, var(--accent) 34%, #0E1E1A);
+  --tickmuted: oklch(0.6 0.012 165);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Figtree', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  /* The device backdrop behind the phone frame. */
+  background: oklch(0.9 0.008 165);
+}
+
+a { color: var(--accent); }
+a:hover { opacity: 0.85; }
+
+textarea::placeholder { color: var(--muted); opacity: 0.8; }
+
+button { font-family: inherit; }
